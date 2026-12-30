@@ -1,0 +1,17 @@
+prebuilt_cxx_library(
+    name = "test_headers",
+    header_only = True,
+    header_dirs = ["//:source[tools]", "//:source[programs]"],
+)
+
+[
+    cxx_test(
+        name = name,
+        srcs = ["//:source[{}]".format(name)],
+        deps = ["//:lz4", ":test_headers", "//:internal"],
+        preprocessor_flags = ["-DXXH_NAMESPACE=LZ4_", "-DLZ4F_MULTITHREAD=1"],
+        compiler_flags = ["-pthread"],
+        args = ["-s1"] if name == "unit" else ["-s1", "-i128"],
+    )
+    for name in ["unit", "fuzzer", "frametest"]
+]

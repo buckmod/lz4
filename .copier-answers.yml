@@ -1,0 +1,10 @@
+# Changes here affect how Copier updates this project.
+_src_path: ../port-starter
+library_name: lz4
+owner: buckmod
+package_name: lz4
+public_header: lib/lz4.h
+sha256: 90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954
+strip_prefix: lz4-1.12.0
+url: https://codeload.github.com/lz4/lz4/tar.gz/refs/tags/v1.12.0
+version: 1.12.0.1
